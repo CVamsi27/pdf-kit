@@ -1,0 +1,44 @@
+{
+  "name": "@veillelabs/pdf-kit",
+  "version": "0.1.0",
+  "description": "Zero-dependency TypeScript PDF kit: deterministic, byte-stable PDF generation for invoices, prescriptions and receipts.",
+  "keywords": [
+    "pdf",
+    "typescript",
+    "zero-dependency",
+    "invoice",
+    "prescription",
+    "receipt"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "node --test test/*.test.ts",
+    "verify:parity": "node scripts/verify-parity.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
