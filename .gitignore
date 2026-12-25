@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+
+# Scratch copies of the proprietary legacy generators.
+# They are only ever loaded from an external checkout at runtime and must
+# never be committed. See the "Verifying byte-identical output" section of
+# the README.
+legacy-reference/
+legacy-reference-*/
+*.legacy-reference.ts
