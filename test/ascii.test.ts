@@ -39,3 +39,14 @@ test("escapePdfString escapes backslashes and parentheses", () => {
   assert.equal(escapePdfString("(x)", PDF_PROFILES.clinical), "\\(x\\)");
   assert.equal(escapePdfString("plain", PDF_PROFILES.clinical), "plain");
 });
+
+test("countUnsupportedGlyphs counts Unicode code points after profile substitutions", async () => {
+  const { countUnsupportedGlyphs } = await import("../src/index.ts");
+  assert.equal(countUnsupportedGlyphs("₹20 → €1\nOK"), 0);
+  assert.equal(countUnsupportedGlyphs("a🤍λ🤍"), 3);
+  assert.equal(countUnsupportedGlyphs("λ", { ...DEFAULT_PROFILE, stripNonAscii: false }), 0);
+  assert.equal(countUnsupportedGlyphs("λ", {
+    ...DEFAULT_PROFILE, asciiSubstitutions: [{ match: "λ", replacement: "lambda" }],
+  }), 0);
+  assert.equal(toPdfAscii("a🤍λ🤍"), "a     ");
+});
