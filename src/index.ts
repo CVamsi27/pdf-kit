@@ -10,7 +10,7 @@
  * produce the same bytes.
  */
 
-export { escapePdfString, toPdfAscii } from "./ascii.ts";
+export { countUnsupportedGlyphs, escapePdfString, toPdfAscii } from "./ascii.ts";
 export {
   assemblePdf,
   latin1ByteLength,

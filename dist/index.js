@@ -9,7 +9,7 @@
  * The output is byte-stable: the same profile and the same input always
  * produce the same bytes.
  */
-export { escapePdfString, toPdfAscii } from "./ascii.js";
+export { countUnsupportedGlyphs, escapePdfString, toPdfAscii } from "./ascii.js";
 export { assemblePdf, latin1ByteLength, latin1ToBytes, } from "./assemble.js";
 export { PdfDocument } from "./document.js";
 export { HELVETICA_BOLD_WIDTHS, HELVETICA_WIDTHS, measureText, } from "./fonts.js";

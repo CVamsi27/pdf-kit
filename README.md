@@ -1,7 +1,5 @@
 # @veillelabs/pdf-kit
 
-# @veillelabs/pdf-kit
-
 Deterministic, zero-dependency PDF generation in pure TypeScript.
 
 The kit replaces three hand-rolled PDF generators (a prescription, an invoice
@@ -14,8 +12,13 @@ rules, spacers, Helvetica font metrics, page numbering and PDF assembly.
 
 ## Install
 
+The install command below pins a GitHub snapshot with compiled files. It does
+not include changes made after that commit. To test the current checkout, run
+`npm ci && npm run build && npm pack` here, then install the resulting tarball
+in your project.
+
 ```bash
-npm install @veillelabs/pdf-kit
+npm install https://codeload.github.com/CVamsi27/pdf-kit/tar.gz/320928691036e593bebab842d47fd71ec72825cd
 ```
 
 Requires Node.js >= 22. The package ships ESM only (`"type": "module"`) and
@@ -97,6 +100,7 @@ Profile fields: `pageWidth`, `pageHeight`, `marginX`, `topY`, `bottomY`,
 
 | Export | Signature |
 | --- | --- |
+| `countUnsupportedGlyphs` (source checkout) | `(raw: string, profile?: PdfProfile) => number` |
 | `toPdfAscii` | `(raw: string, profile?: PdfProfile) => string` — folds text into printable ASCII. |
 | `escapePdfString` | `(value: string, profile?: PdfProfile) => string` — escapes `\`, `(` and `)` for PDF literal strings. |
 | `wrapText` | `(raw: string, fontSize: number, indent?: number, profile?: PdfProfile) => string[]` |
@@ -109,6 +113,12 @@ Profile fields: `pageWidth`, `pageHeight`, `marginX`, `topY`, `bottomY`,
 
 `LineOptions`: `font` (`"F1"` Helvetica / `"F2"` Helvetica-Bold), `size`,
 `leading`, `indent`, `dividerAfter`, `noWrap`.
+
+Before rendering, `countUnsupportedGlyphs("₹20 → 東京")` returns 2 with the
+default profile. It counts Unicode code points that the final ASCII filter
+would replace after substitutions and whitespace folding. Pass the same
+profile used for rendering. A nonzero count lets the caller warn the user
+or select a Unicode renderer without logging the source text.
 
 ### Document builder
 

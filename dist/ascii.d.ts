@@ -1,4 +1,6 @@
 import type { PdfProfile } from "./types.ts";
+/** Count code points the final ASCII filter would replace, without returning the source text. */
+export declare function countUnsupportedGlyphs(raw: string, profile?: PdfProfile): number;
 /**
  * Fold a string into printable ASCII so it can be embedded in a PDF content
  * stream.
